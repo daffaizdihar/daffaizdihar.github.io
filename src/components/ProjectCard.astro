@@ -5,9 +5,11 @@ import EvidenceBadge from './EvidenceBadge.astro';
 
 interface Props {
   entry: CollectionEntry<'work'>;
+  headingLevel?: 'h2' | 'h3';
 }
 
-const { entry } = Astro.props;
+const { entry, headingLevel = 'h3' } = Astro.props;
+const HeadingTag = headingLevel;
 const { data } = entry;
 const slug = data.slug ?? entry.id;
 const categoryLabel = CATEGORY_LABELS[data.category];
@@ -16,21 +18,24 @@ const visibleTags = data.tags.slice(0, 4);
 
 <article
   data-category={data.category}
-  class="group flex h-full flex-col justify-between rounded-lg border border-border bg-surface p-6 transition-colors hover:border-slate-400"
+  class="group flex h-full min-w-0 flex-col justify-between rounded-lg border border-border bg-surface p-6 transition-colors hover:border-slate-400"
 >
   <div>
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
       <span class="font-mono text-[11px] uppercase tracking-wider text-accent font-medium">
         {categoryLabel}
+        {data.section === 'experience-highlight' && (
+          <span class="text-ink-muted"> · Workstream</span>
+        )}
       </span>
       <span class="font-mono text-[11px] text-ink-muted">{data.period}</span>
     </div>
 
-    <h3 class="text-lg font-semibold leading-snug tracking-tight text-ink group-hover:text-accent transition-colors">
-      <a href={`/work/${slug}/`} class="focus:outline-none focus-visible:underline">
+    <HeadingTag class="text-lg font-semibold leading-snug tracking-tight text-ink group-hover:text-accent transition-colors break-words">
+      <a href={`/work/${slug}/`} class="hover:underline">
         {data.title}
       </a>
-    </h3>
+    </HeadingTag>
 
     <p class="mt-1.5 text-sm font-medium text-ink-muted">
       {data.role} · {data.organization}

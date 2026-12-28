@@ -8,6 +8,7 @@ category: "data-ai"
 contextType: "competition"
 contributionScope: "pm-led"
 evidenceStatus: "actual"
+section: "project"
 featured: true
 order: 3
 summary: "Led team coordination, delivery workflow, and core technical report authoring for an automated multi-label Indonesian public complaint classification prototype built collaboratively using fine-tuned IndoBERT, PyTorch, and Hugging Face."
@@ -50,7 +51,9 @@ Technical modeling and project leadership are explicitly separated to preserve a
 - **Collaborative Team Technical Scope:** Implementing the multi-label text preprocessing workflow, fine-tuning **IndoBERT** (`PyTorch` & `Hugging Face`), and evaluating model outputs using **F1-Score** and **Hamming Loss** were performed collaboratively across the team using AI-assisted coding workflows to accelerate prototyping.
 - **Explicit Title Boundary:** This role is documented strictly as **Team Leader**—not sole or Lead ML Developer—because individual code ownership over specific IndoBERT training modules is not claimed independently.
 
-## Approach & Key Deliverables
+## Approach, Stack & Key Deliverables
+
+- **Stack & Methods:** `IndoBERT`, `PyTorch`, `Hugging Face` Transformers, Multi-Label Text Classification, `F1-Score` & `Hamming Loss` evaluation, AI-assisted collaborative coding workflows, workstream task allocation, and structured technical report authoring.
 
 1. **Workstream Governance & Task Allocation:** Split competition delivery into clear parallel tracks covering text preprocessing, transformer fine-tuning, multi-label metric evaluation, and technical paper assembly to prevent end-of-cycle integration bottlenecks.
 2. **Collaborative IndoBERT Multi-Label Prototype:** Coordinated development of an automated multi-label classification pipeline built around a fine-tuned Indonesian transformer (`IndoBERT`) in `PyTorch` and `Hugging Face`, evaluated with multi-label **F1-Score** and **Hamming Loss**.

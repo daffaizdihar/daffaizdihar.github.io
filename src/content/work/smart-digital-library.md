@@ -8,6 +8,7 @@ category: "engineering"
 contextType: "academic"
 contributionScope: "individual"
 evidenceStatus: "actual"
+section: "project"
 featured: true
 order: 5
 summary: "Individually architected and built a modular 4-file Python desktop library management application using Object-Oriented Programming (OOP), Model-View-Controller (MVC) separation, Tkinter GUI, Role-Based Access Control, transaction safeguards, and a frequency-based adaptive book recommendation engine."
@@ -46,7 +47,9 @@ Introductory desktop software projects frequently collapse data state, business 
 - **Individual End-to-End Ownership:** Served as **Lead Software Developer**, personally designing and implementing the complete 4-module Python desktop application—including Object-Oriented Programming (OOP) domain classes, MVC wiring, Tkinter user interface layout, transaction validation guards, and adaptive recommendation logic.
 - **Explicit Technical & Deployment Scope:** Built in **Python** with **Tkinter GUI** and an in-memory data store as standalone academic software. It was not deployed to an external institutional library or production user base.
 
-## Approach & Key Deliverables
+## Approach, Stack & Key Deliverables
+
+- **Stack & Methods:** `Python`, Object-Oriented Programming (OOP), 4-file Model-View-Controller (MVC) architecture, `Tkinter` GUI (Grid Geometry Management), Role-Based Access Control (RBAC), transaction integrity checks, and `collections.Counter.most_common()` with list-slicing cold-start fallback.
 
 1. **Modular 4-File MVC Architecture (`main.py`, `model.py`, `view.py`, `controller.py`):** Separated application bootstrapping, domain models and catalog state, Tkinter Grid Geometry UI components, and controller logic with deliberate anti-circular-import boundaries so business logic remains independent from interface layout.
 2. **Role-Based Access Control (RBAC) & Transaction Safeguards:** Implemented distinct **Administrator** and **Reader** roles supporting end-to-end catalog management, borrowing/return flows, and explicit validation preventing administrators from deleting books currently on active loan.

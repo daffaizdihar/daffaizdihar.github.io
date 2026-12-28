@@ -22,6 +22,7 @@ const work = defineCollection({
     contextType: z.enum(['internship', 'competition', 'case-exercise', 'academic']),
     contributionScope: z.enum(['individual', 'collaborative', 'pm-led']),
     evidenceStatus: z.enum(['actual', 'projected', 'simulated', 'case-provided', 'mixed']),
+    section: z.enum(['project', 'experience-highlight']).default('project'),
     featured: z.boolean().default(false),
     order: z.number().int(),
     summary: z.string(),

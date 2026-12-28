@@ -8,6 +8,7 @@ category: "business-finance"
 contextType: "competition"
 contributionScope: "pm-led"
 evidenceStatus: "mixed"
+section: "project"
 featured: true
 order: 1
 summary: "1st Place overall in SEMA UGM's GAMAEXPO 2026 Business Case Competition across two rounds: leading FY2027 P&L financial modeling, D2C channel economics, and Malaysia expansion logistics modeling for Eboni Watch (Preliminary & Semifinal), followed by workplan governance and pitch consolidation for PT Bank Negara Indonesia's MSME horticulture-cluster final case."
@@ -52,7 +53,9 @@ Because the competition spanned two distinct cases with different internal divis
 - **Stage 1 (Eboni Watch) — Collaborative Team Scope:** Teammates co-developed the non-financial commercial narrative, operational expansion roadmap, and final submission packaging.
 - **Stage 2 (BNI Final Stage) — Team Coordination vs. Core Analysis:** Served as **Team Leader & Business Case Analyst**, owning the workplan, owner-based task allocation, internal review checkpoints, analytical consolidation, argument alignment, documentation quality, and final presentation structure. A teammate took primary ownership of the core final-stage analytical modeling, and the final recommendation was developed collectively rather than by a sole analyst.
 
-## Approach & Key Deliverables
+## Approach, Stack & Key Deliverables
+
+- **Stack & Methods:** Microsoft Excel / Google Sheets (FY2027 P&L & Unit Economics modeling), D2C channel-fee sensitivity analysis, cross-border logistics & tax-risk modeling (SFP vs. 3PL, 10% LVG stage-gate), workplan governance, and executive pitch synthesis.
 
 1. **Consolidated FY2027 P&L & Unit Economics Calculator (Eboni Watch):** Structured unit-level margins, channel fee sensitivities, and consolidated operating projections to quantify how commercial initiatives flowed into FY2027 EBITDA.
 2. **D2C Save-to-Spend Channel Strategy:** Modeled a repeat-customer migration pathway cutting effective channel fees from **22% to 4.5%**, establishing an **11.2% repeat-order migration break-even threshold** and projecting **IDR 36.6M** in net cash savings.

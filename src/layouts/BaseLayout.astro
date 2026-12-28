@@ -8,14 +8,23 @@ interface Props {
   title?: string;
   description?: string;
   ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description = profile.heroSummary, ogType = 'website' } = Astro.props;
+const {
+  title,
+  description = profile.heroSummary,
+  ogType = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
 
 const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} — ${profile.tagline}`;
 const siteUrl = Astro.site;
 const canonicalUrl = siteUrl ? new URL(Astro.url.pathname, siteUrl).href : Astro.url.pathname;
 const ogImageUrl = siteUrl ? new URL('/og-default.png', siteUrl).href : '/og-default.png';
+const ogImageAlt = `${profile.name} — ${profile.tagline}`;
 ---
 
 <!doctype html>
@@ -26,6 +35,7 @@ const ogImageUrl = siteUrl ? new URL('/og-default.png', siteUrl).href : '/og-def
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -36,6 +46,9 @@ const ogImageUrl = siteUrl ? new URL('/og-default.png', siteUrl).href : '/og-def
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:site_name" content={profile.name} />
 
     <!-- Twitter -->
@@ -43,6 +56,10 @@ const ogImageUrl = siteUrl ? new URL('/og-default.png', siteUrl).href : '/og-def
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <!-- Structured Data -->
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <!-- Editorial Typography: Inter, Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,14 +72,14 @@ const ogImageUrl = siteUrl ? new URL('/og-default.png', siteUrl).href : '/og-def
   <body class="flex min-h-screen flex-col">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+      class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-md"
     >
-      Skip to content
+      Skip to main content
     </a>
 
     <Navbar />
 
-    <main id="main-content" class="flex-1">
+    <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
 

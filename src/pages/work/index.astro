@@ -5,6 +5,8 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import { CATEGORY_LABELS, type WorkCategory } from '../../data/profile';
 
 const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const projectCount = entries.filter((e) => e.data.section === 'project').length;
+const highlightCount = entries.filter((e) => e.data.section === 'experience-highlight').length;
 
 const filters: Array<{ id: 'all' | WorkCategory; label: string }> = [
   { id: 'all', label: 'All' },
@@ -16,26 +18,38 @@ const filters: Array<{ id: 'all' | WorkCategory; label: string }> = [
 ---
 
 <BaseLayout
-  title="Work"
-  description="Archive of case studies, internships, technical builds, and structured exercises with explicit evidence and attribution tags."
+  title="Projects & Work"
+  description="Archive of six verified projects, competitions, case exercises, and internship workstream highlights with explicit evidence and attribution tags."
 >
   <section class="mx-auto max-w-5xl px-6 py-12 sm:py-16">
     <header class="border-b border-border pb-8">
-      <p class="font-mono text-xs uppercase tracking-wider text-accent">Archive</p>
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">Projects</p>
       <h1 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-        Work &amp; Case Studies
+        Projects &amp; Case Studies
       </h1>
       <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
-        Structured index of internships, competitions, case exercises, and software builds. Every
-        entry explicitly separates individual ownership from team collaboration, measured outcomes
-        from modeled or case-provided figures, and implemented systems from conceptual proposals.
+        Six documented entries ({projectCount} standalone projects and {highlightCount} BPS
+        internship workstream highlight). Every entry explicitly separates individual ownership from
+        team collaboration, measured outcomes from modeled or case-provided figures, and implemented
+        systems from conceptual proposals.
+      </p>
+      <p class="mt-2 text-sm text-ink-muted">
+        Looking for full role timelines? Visit{' '}
+        <a href="/about/#experience" class="font-medium text-accent hover:underline">
+          Experience (Work &amp; Program)
+        </a>{' '}
+        or{' '}
+        <a href="/about/#organizations" class="font-medium text-accent hover:underline">
+          Organizations &amp; Volunteering
+        </a>
+        .
       </p>
 
       <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
         <div
           id="category-filters"
           role="group"
-          aria-label="Filter work by category"
+          aria-label="Filter projects by category"
           class="flex flex-wrap gap-2"
         >
           {
@@ -63,7 +77,7 @@ const filters: Array<{ id: 'all' | WorkCategory; label: string }> = [
     </header>
 
     <div id="work-grid" class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-      {entries.map((entry) => <ProjectCard entry={entry} />)}
+      {entries.map((entry) => <ProjectCard entry={entry} headingLevel="h2" />)}
     </div>
 
     <div

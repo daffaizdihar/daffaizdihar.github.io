@@ -14,20 +14,14 @@ export interface EducationEntry {
   highlights: string[];
 }
 
-export interface HomeExperienceHighlight {
+export interface DetailedEntry {
   role: string;
   organization: string;
   period: string;
-  detail: string;
-  href?: string;
-}
-
-export interface TimelineEntry {
-  role: string;
-  organization: string;
-  period: string;
-  type: 'Internship' | 'Learning Program' | 'Organization' | 'Leadership Program' | 'Volunteering';
-  summary: string;
+  location?: string;
+  tag: string;
+  bullets: string[];
+  note?: string;
   caseStudyHref?: string;
 }
 
@@ -66,8 +60,10 @@ export interface ProfileData {
     focusAreas: string[];
   };
   educationHistory: EducationEntry[];
-  homeExperienceHighlights: HomeExperienceHighlight[];
-  experienceTimeline: TimelineEntry[];
+  experienceWork: DetailedEntry[];
+  experiencePrograms: DetailedEntry[];
+  organizations: DetailedEntry[];
+  volunteering: DetailedEntry[];
   honors: HonorEntry[];
   credentialGroups: CredentialGroup[];
   languages: Array<{ language: string; proficiency: string }>;
@@ -96,7 +92,7 @@ export const profile: ProfileData = {
     'Applied undergraduate (D4) in Internet Engineering Technology at Universitas Gadjah Mada working across business and financial analysis, product and project delivery, data operations, and software systems.',
   aboutBio: [
     'I am an applied undergraduate in Internet Engineering Technology at Universitas Gadjah Mada (Batch 2025) building a T-shaped profile across software systems, operational data workflows, business and financial analysis, and structured project delivery.',
-    'My work spans institutional statistical operations during a six-week rotation at BPS Kota Balikpapan, financial modeling and cross-functional leadership in national business case competitions, collaborative NLP prototyping, structured product management case training, and modular Python software development.',
+    'My record is organized into three clear tracks: practical work and program experience, six documented projects and analytical case studies, and student organizations alongside community volunteering.',
   ],
   education: {
     institution: 'Universitas Gadjah Mada (UGM)',
@@ -143,85 +139,102 @@ export const profile: ProfileData = {
       ],
     },
   ],
-  homeExperienceHighlights: [
-    {
-      role: 'Technical & Data Operations Intern',
-      organization: 'BPS Kota Balikpapan',
-      period: 'Jun – Aug 2026',
-      detail: '6-week rotation across IT Desk, Functional Statistics, and Economic Census field ops.',
-      href: '/work/bps-kota-balikpapan/',
-    },
-    {
-      role: '1st Place Overall · Team Leader',
-      organization: 'GAMAEXPO 2026 Business Case Competition (SEMA UGM)',
-      period: 'Oct – Dec 2026',
-      detail: 'Led Eboni Watch FY2027 financial modeling and BNI Final Stage delivery governance.',
-      href: '/work/gamaexpo-2026/',
-    },
-    {
-      role: 'Product Management Path Participant',
-      organization: 'Academya Arkavidia 11.0 (HMIF ITB)',
-      period: 'Dec 2026 – Jan 2027',
-      detail: 'Ongoing 9-week PM learning track; co-authored IdeaBox Telkom Milestone 1 PRD & roadmap.',
-      href: '/work/ideabox-telkom/',
-    },
-    {
-      role: 'Delegate (Coaching Group 1)',
-      organization: 'AIESEC Future Leaders — AIESEC in UGM',
-      period: 'Oct – Dec 2025',
-      detail: 'Co-developed a conceptual social venture BMC & GTM strategy pitched in English.',
-    },
-  ],
-  experienceTimeline: [
+  experienceWork: [
     {
       role: 'Technical & Data Operations Intern (Student Midyear Internship)',
       organization: 'Badan Pusat Statistik (BPS) Kota Balikpapan',
-      period: 'Jun 28 – Aug 8, 2026 (6 Weeks)',
-      type: 'Internship',
-      summary:
-        'Rotated across IT Desk, Functional Statistics, and Public Service & Field Operations: formatted KCDA 2026 tables for 6 subdistricts in Adobe InDesign, designed 3 published public infographics, cleaned FASIH/CAWI survey datasets, updated QGIS spatial layers, and supported Sensus Ekonomi 2026 fieldwork across 3 zones.',
+      period: 'Jun 28 – Aug 8, 2026 (6 Weeks · 3-Division Rotation)',
+      location: 'Balikpapan, East Kalimantan',
+      tag: 'Work · Internship',
+      bullets: [
+        'Executed statistical data entry, verification, cleaning, and descriptive analysis across FASIH, CAWI, Google Forms, Microsoft Excel, and Google Sheets.',
+        'Formatted official KCDA 2026 publication tables for 6 Balikpapan subdistricts in Adobe InDesign, designed 3 published public infographics and Desa Cantik banners in Canva, and prepared July BRS Export–Import slide materials.',
+        'Updated regional spatial layers in QGIS, supported office IT hardware maintenance and Ethernet LAN crimping, assisted citizen requests at the PST service desk, and joined Sensus Ekonomi 2026 field surveys across 3 commercial and industrial zones.',
+        'Compiled and edited the Desa Cantik (Cinta Statistik) program report in Google Docs and Microsoft Word.',
+      ],
+      note: 'Observational boundary: studied existing web-scraping scripts and regional data-access application architecture during the IT Desk rotation (observational exposure only, not independent backend development). Internal BPS visuals are withheld per institutional IP policy.',
       caseStudyHref: '/work/bps-kota-balikpapan/',
     },
+  ],
+  experiencePrograms: [
     {
-      role: 'Product Management Path Participant (Group 2)',
-      organization: 'Academya Arkavidia 11.0 — HMIF ITB',
-      period: 'Dec 2026 – Jan 2027 (Ongoing)',
-      type: 'Learning Program',
-      summary:
-        'Structured 9-week Product Management learning bootcamp and simulated case program (not professional PM employment). Collaborated in Group 2 on Milestone 1 PRD, prioritization matrix, and MVP roadmap for the IdeaBox Telkom innovation measurement case.',
+      role: 'Product Management Path Participant (Group 2 / Kelompok 2)',
+      organization: 'Academya Arkavidia 11.0 — HMIF Institut Teknologi Bandung (ITB)',
+      period: 'Dec 2026 – Jan 2027 (Ongoing · 9-Week Bootcamp)',
+      tag: 'Program · Bootcamp',
+      bullets: [
+        'Completing structured mentoring and applied assignments in product thinking, user-centered problem solving, user stories, acceptance criteria, prioritization, roadmapping, and stakeholder communication.',
+        'Collaborated in Group 2 on Milestone 1 of the IdeaBox Telkom case prompt, delivering a conceptual PRD, priority matrix, MVP roadmap, and presentation deck focused on post-implementation impact measurement.',
+        'Practiced structured product case analysis including problem framing, hypothesis testing, P0/P1 scoping, and north-star/guardrail metric design.',
+      ],
+      note: 'Structured learning program and simulated case exercise—not professional Product Manager employment or a live Telkom production launch.',
       caseStudyHref: '/work/ideabox-telkom/',
     },
     {
-      role: 'Pre-Event Sponsorship Division Staff',
-      organization: 'Young On Top (YOT) — YOTRun Yogyakarta 2027 (Batch 2)',
-      period: 'Sep – Oct 2026',
-      type: 'Organization',
-      summary:
-        'Conducted B2B corporate prospect research and multi-channel outreach to 11+ national FMCG prospects using team outreach guidelines and tracking matrices. Activity concluded during pre-event preparation following event cancellation, with no sponsorship deals closed.',
+      role: 'Delegate (Coaching Group 1 · Winter Peak 2025)',
+      organization: 'AIESEC Future Leaders (AFL) — AIESEC in UGM',
+      period: 'Oct – Dec 2025',
+      tag: 'Program · Leadership',
+      bullets: [
+        'Collaborated inside Coaching Group 1 to formulate a conceptual Social Venture proposal incorporating a Business Model Canvas (BMC), Go-To-Market (GTM) strategy, and sustainability impact framing.',
+        'Delivered and defended the business pitch in English before a panel of evaluator judges, articulating commercial logic and social impact.',
+        'Participated in capacity-building sessions covering Leadership Development, Public Speaking, Business Model Canvas, Entrepreneurship & Business Development, and Artificial Intelligence.',
+      ],
+      note: 'The Social Venture was a program proposal and coaching-group exercise, not a launched operating business.',
     },
+  ],
+  organizations: [
     {
       role: 'Member / Mentee — Cybersecurity Division',
       organization: 'Networking Club (NetClub) — DTEDI, Sekolah Vokasi UGM',
       period: 'Sep 2025 – Feb 2026',
-      type: 'Organization',
-      summary:
-        'Participated as a division member and mentee (non-officer role) in structured mentoring sessions covering cybersecurity fundamentals, OWASP Top 10 concepts, and Capture The Flag (CTF) exercises.',
+      tag: 'Organization · Member/Mentee',
+      bullets: [
+        'Participated in structured division mentoring focused on foundational cybersecurity concepts, OWASP Top 10 vulnerability awareness, and Capture The Flag (CTF) problem solving.',
+      ],
+      note: 'Member / mentee participation scope (non-officer, non-staff role).',
     },
     {
-      role: 'Delegate (Coaching Group 1, Winter Peak 2025)',
-      organization: 'AIESEC Future Leaders (AFL) — AIESEC in UGM',
-      period: 'Oct – Dec 2025',
-      type: 'Leadership Program',
-      summary:
-        'Collaborated within Coaching Group 1 to design a conceptual social venture proposal featuring a Business Model Canvas and Go-To-Market strategy, pitching and defending the concept in English before evaluator panelists (program proposal, not a launched business).',
+      role: 'Core Team Member / OSN Informatics Candidate',
+      organization: 'Informatics Olympiad Club — SMA Negeri 1 Kota Balikpapan',
+      period: 'Jan – Dec 2024',
+      tag: 'Organization · Core Team',
+      bullets: [
+        'Trained intensively in algorithmic problem solving and competitive programming covering core data structures (Array, Stack, Queue, Tree, Graph) and algorithms (Greedy, Dynamic Programming, Search/Sort).',
+        'Represented the school in National Science Olympiad (OSN) Informatics selections, achieving 1st Place at city level (OSN-K Balikpapan) and 4th Place / Finalist at provincial level (OSN-P East Kalimantan).',
+      ],
     },
     {
-      role: 'Student & Community Volunteer',
-      organization: 'PIONIR Gadjah Mada Action Plan & Sankara Indonesia',
-      period: 'Aug 2025 & Oct 2026',
-      type: 'Volunteering',
-      summary:
-        'Supported logistics, equipment flow, and site supervision for the "Petualangan Sensori Bersama Donat" sensory education session in Ngentak, Sleman (Aug 2025), and served in the Program Division facilitating children\'s activities during Sankara Indonesia\'s Yogyakarta Menyapa #10 workshop (Oct 2026).',
+      role: 'Active Member',
+      organization: 'School Mathematics Club (SMANSA Math Club) — SMA Negeri 1 Kota Balikpapan',
+      period: 'Jul 2022 – Dec 2023',
+      tag: 'Organization · Member',
+      bullets: [
+        'Attended routine coaching in advanced mathematics spanning calculus, algebra, and combinatorics.',
+        'Completed weekly quantitative problem-solving modules and participated in inter-student mathematics competitions.',
+      ],
+    },
+  ],
+  volunteering: [
+    {
+      role: 'Community Volunteer (Program Division)',
+      organization: 'Sankara Indonesia — Yogyakarta Menyapa #10',
+      period: 'Oct 2026',
+      location: 'Sleman, Yogyakarta',
+      tag: 'Volunteer · Children',
+      bullets: [
+        'Supported activity-flow design, technical facilitation, and participant mentoring for children during the Tie Dye Party creative workshop.',
+      ],
+    },
+    {
+      role: 'Student Volunteer (Logistics & Security)',
+      organization: 'PIONIR Gadjah Mada Action Plan',
+      period: 'Aug 2025',
+      location: 'Ngentak, Sleman, Yogyakarta',
+      tag: 'Volunteer · Education',
+      bullets: [
+        'Managed operational logistics readiness, equipment distribution flow, and venue safety supervision for the "Petualangan Sensori Bersama Donat" children\'s sensory education session.',
+      ],
     },
   ],
   honors: [

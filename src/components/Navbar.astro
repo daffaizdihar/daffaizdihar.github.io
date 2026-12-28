@@ -106,17 +106,30 @@ function isActive(href: string): boolean {
   const mobileMenu = document.getElementById('mobile-menu');
 
   if (toggleBtn && mobileMenu) {
+    const closeMenu = (returnFocus = false) => {
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.add('hidden');
+      if (returnFocus) toggleBtn.focus();
+    };
+
     toggleBtn.addEventListener('click', () => {
       const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-      toggleBtn.setAttribute('aria-expanded', String(!expanded));
-      mobileMenu.classList.toggle('hidden', expanded);
+      if (expanded) {
+        closeMenu(false);
+      } else {
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        mobileMenu.classList.remove('hidden');
+      }
     });
 
     mobileMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        toggleBtn.setAttribute('aria-expanded', 'false');
-        mobileMenu.classList.add('hidden');
-      });
+      link.addEventListener('click', () => closeMenu(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        closeMenu(true);
+      }
     });
   }
 </script>

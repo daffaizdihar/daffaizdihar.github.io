@@ -8,6 +8,7 @@ category: "product-pm"
 contextType: "case-exercise"
 contributionScope: "collaborative"
 evidenceStatus: "case-provided"
+section: "project"
 featured: true
 order: 4
 summary: "Conceptual Product Requirements Document (PRD), prioritization framework, and MVP roadmap developed collaboratively in Group 2 during HMIF ITB's Academya Arkavidia 11.0 Product Management learning track to address post-implementation impact measurement gaps in Telkom's IdeaBox case prompt."
@@ -49,7 +50,9 @@ Case-provided context surfaced a clear post-implementation accountability gap fo
 - **Collaborative Team Scope (Group 2 / Kelompok 2):** Co-developed Milestone 1 deliverables alongside Group 2 peers under bootcamp mentoring, covering problem framing (*Limited Post-Implementation Impact Measurement*), persona workflow mapping, Product Requirements Document (PRD) drafting, feature prioritization and roadmap sequencing, and presentation deck assembly.
 - **Ongoing Status:** Because the 9-week program spans `Dec 2026 – Jan 2027`, only verified Milestone 1 conceptual artifacts are documented here; subsequent milestones and final program completion are intentionally not claimed as finished.
 
-## Approach & Key Deliverables
+## Approach, Stack & Key Deliverables
+
+- **Stack & Methods:** Product Requirements Document (PRD), user-centered problem framing, persona lifecycle mapping, user stories & acceptance criteria, priority matrix & MVP roadmap sequencing, north-star & guardrail metric framing, and stakeholder pitch deck preparation.
 
 1. **Core Post-Implementation Monitoring Flow:** Designed a five-stage operational lifecycle giving Innovation Managers structured handoffs and auditability after launch:
    `Implemented → Measurement Plan → Impact Report → Verification → Measured Impact`

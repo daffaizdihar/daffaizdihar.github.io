@@ -9,9 +9,21 @@ const featuredWork = allWork
   .filter((entry) => entry.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
 const leadSpansFullRow = featuredWork.length % 2 === 1 && featuredWork.length > 1;
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  ...(Astro.site ? { url: new URL('/', Astro.site).href } : {}),
+  description: profile.heroSummary,
+  sameAs: [profile.links.github, profile.links.linkedin],
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: profile.education.institution,
+  },
+};
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={personJsonLd}>
   <!-- Hero -->
   <section class="border-b border-border bg-surface">
     <div class="mx-auto max-w-5xl px-6 py-16 sm:py-24">
@@ -32,33 +44,33 @@ const leadSpansFullRow = featuredWork.length % 2 === 1 && featuredWork.length > 
           href="/work/"
           class="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
         >
-          Explore Work
+          Explore Projects
           <span aria-hidden="true">→</span>
         </a>
         <a
           href="/about/"
           class="inline-flex items-center rounded-md border border-border bg-ground px-5 py-2.5 text-sm font-medium text-ink hover:border-slate-400 hover:bg-white transition-colors"
         >
-          About &amp; Background
+          About &amp; Experience
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Selected Work -->
+  <!-- Selected Projects (6 entries — symmetrical 3x2 grid) -->
   <section class="mx-auto max-w-5xl px-6 py-16">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
       <div>
-        <p class="font-mono text-xs uppercase tracking-wider text-accent">Portfolio</p>
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">Projects</p>
         <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-          Selected Work
+          Selected Projects
         </h2>
       </div>
       <a
         href="/work/"
         class="text-sm font-medium text-accent hover:text-accent-hover transition-colors"
       >
-        View all work →
+        View all {allWork.length} projects →
       </a>
     </div>
 
@@ -73,18 +85,19 @@ const leadSpansFullRow = featuredWork.length % 2 === 1 && featuredWork.length > 
     </div>
   </section>
 
-  <!-- Experience & Education Snapshot -->
+  <!-- 3-Way Snapshot: Education / Experience (Work + Program) / Organizations & Volunteering -->
   <section class="border-y border-border bg-surface">
     <div class="mx-auto max-w-5xl px-6 py-16">
       <div class="mb-8 border-b border-border pb-4">
-        <p class="font-mono text-xs uppercase tracking-wider text-accent">Snapshot</p>
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">Profile Snapshot</p>
         <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-          Education &amp; Experience
+          Education, Experience &amp; Community
         </h2>
       </div>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div class="flex flex-col justify-between rounded-lg border border-border bg-ground p-6">
+        <!-- Education -->
+        <div class="flex min-w-0 flex-col justify-between rounded-lg border border-border bg-ground p-6">
           <div>
             <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Education</p>
             <h3 class="mt-2 text-lg font-semibold text-ink">{profile.education.institution}</h3>
@@ -108,40 +121,121 @@ const leadSpansFullRow = featuredWork.length % 2 === 1 && featuredWork.length > 
           </a>
         </div>
 
-        <div class="flex flex-col justify-between rounded-lg border border-border bg-ground p-6">
-          <div>
-            <p class="font-mono text-[11px] uppercase tracking-wider text-accent">
-              Experience &amp; Milestones
-            </p>
-            <ul class="mt-4 space-y-4">
-              {
-                profile.homeExperienceHighlights.map((item) => (
-                  <li class="border-l-2 border-border pl-3.5">
-                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <!-- Experience (Work & Program) -->
+        <div class="flex min-w-0 flex-col justify-between rounded-lg border border-border bg-ground p-6">
+          <div class="space-y-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Experience</p>
+
+            <div>
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                Work
+              </p>
+              <ul class="mt-2 space-y-2.5">
+                {profile.experienceWork.map((item) => (
+                  <li class="border-l-2 border-accent pl-3">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-2">
                       <h3 class="text-sm font-semibold text-ink">
-                        {item.href ? (
-                          <a href={item.href} class="hover:text-accent transition-colors">
-                            {item.role}
+                        {item.caseStudyHref ? (
+                          <a href={item.caseStudyHref} class="hover:text-accent transition-colors">
+                            {item.organization}
                           </a>
                         ) : (
-                          item.role
+                          item.organization
                         )}
                       </h3>
-                      <span class="font-mono text-[11px] text-ink-muted">{item.period}</span>
+                      <span class="font-mono text-[11px] text-ink-muted">Jun – Aug 2026</span>
                     </div>
-                    <p class="text-xs font-medium text-ink-muted">{item.organization}</p>
-                    <p class="mt-1 text-xs leading-relaxed text-ink-muted">{item.detail}</p>
+                    <p class="text-xs text-ink-muted">{item.role}</p>
                   </li>
-                ))
-              }
-            </ul>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                Program
+              </p>
+              <ul class="mt-2 space-y-2.5">
+                {profile.experiencePrograms.map((item) => (
+                  <li class="border-l-2 border-border pl-3">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-2">
+                      <h3 class="text-sm font-semibold text-ink">
+                        {item.caseStudyHref ? (
+                          <a href={item.caseStudyHref} class="hover:text-accent transition-colors">
+                            {item.organization.split(' — ')[0]}
+                          </a>
+                        ) : (
+                          item.organization.split(' — ')[0]
+                        )}
+                      </h3>
+                      <span class="font-mono text-[11px] text-ink-muted">
+                        {item.period.split(' (')[0]}
+                      </span>
+                    </div>
+                    <p class="text-xs text-ink-muted">{item.role}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
+
           <a
             href="/about/#experience"
             class="mt-6 inline-flex items-center text-sm font-medium text-accent hover:text-accent-hover transition-colors"
           >
-            Full background &amp; timeline →
+            Full experience details →
           </a>
+        </div>
+      </div>
+
+      <!-- Organizations & Volunteering compact strip -->
+      <div class="mt-6 rounded-lg border border-border bg-ground p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border/80 pb-3">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-accent">
+            Organizations &amp; Volunteering
+          </p>
+          <a
+            href="/about/#organizations"
+            class="text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+          >
+            View full record →
+          </a>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div>
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+              Organization
+            </p>
+            <ul class="mt-2 space-y-2 text-sm">
+              {profile.organizations.map((item) => (
+                <li class="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <span class="font-medium text-ink">
+                    {item.organization.split(' — ')[0]}
+                    <span class="font-normal text-ink-muted"> · {item.role.split(' — ')[0]}</span>
+                  </span>
+                  <span class="font-mono text-[11px] text-ink-muted">{item.period}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+              Volunteer
+            </p>
+            <ul class="mt-2 space-y-2 text-sm">
+              {profile.volunteering.map((item) => (
+                <li class="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <span class="font-medium text-ink">
+                    {item.organization.split(' — ')[0]}
+                    <span class="font-normal text-ink-muted"> · {item.role}</span>
+                  </span>
+                  <span class="font-mono text-[11px] text-ink-muted">{item.period}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -181,7 +275,7 @@ const leadSpansFullRow = featuredWork.length % 2 === 1 && featuredWork.length > 
 
   <!-- Contact -->
   <section id="contact" class="mx-auto max-w-5xl px-6 pt-4 pb-6 scroll-mt-24">
-    <div class="rounded-lg border border-border bg-surface p-8 sm:p-10">
+    <div class="rounded-lg border border-border bg-surface p-6 sm:p-10">
       <p class="font-mono text-xs uppercase tracking-wider text-accent">Contact</p>
       <h2 class="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
         Open to Conversations &amp; Opportunities
@@ -194,7 +288,7 @@ const leadSpansFullRow = featuredWork.length % 2 === 1 && featuredWork.length > 
       <div class="mt-6 flex flex-wrap items-center gap-3">
         <a
           href={`mailto:${profile.links.email}`}
-          class="inline-flex items-center rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
+          class="inline-flex max-w-full items-center break-all rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors sm:break-normal"
         >
           {profile.links.email}
         </a>

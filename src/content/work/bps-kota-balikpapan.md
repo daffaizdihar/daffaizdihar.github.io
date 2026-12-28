@@ -8,6 +8,7 @@ category: "data-ai"
 contextType: "internship"
 contributionScope: "collaborative"
 evidenceStatus: "actual"
+section: "experience-highlight"
 featured: true
 order: 2
 summary: "Six-week student midyear internship rotating across three BPS Kota Balikpapan divisions—IT Desk, Functional Statistics, and Public Service & Field Operations—supporting KCDA 2026 publication formatting across 6 subdistricts, 3 published statistical infographics, FASIH/CAWI data cleaning, QGIS spatial updates, and Sensus Ekonomi 2026 field operations."
@@ -51,7 +52,9 @@ Working inside a 6-week institutional rotation (`Jun 28 – Aug 8, 2026`), respo
 - **Collaborative Operational & Field Support:** Processed and updated regional spatial mapping layers in **QGIS**; supported office IT hardware/printer maintenance and Ethernet LAN crimping; participated in **Sensus Ekonomi 2026** field surveys across **3 strategic commercial and industrial zones**; and assisted citizen data requests at the **Pelayanan Statistik Terpadu (PST)** public service desk.
 - **Technical Exposure / Observation Only (Explicit Boundary):** Studied existing web-scraping scripts and observed the architecture workflow of a regional data-access application during the IT Desk rotation. This was strictly observational learning—not independent backend software development.
 
-## Approach & Key Deliverables
+## Approach, Stack & Key Deliverables
+
+- **Stack & Methods:** `FASIH`, `CAWI`, Google Forms, Microsoft Excel, Google Sheets (data entry verification, cleaning & descriptive statistics), `Adobe InDesign` (KCDA 2026 publication layout), `Canva` (public infographics & banners), `QGIS` (spatial mapping updates), Google Docs / MS Word, and office IT/LAN maintenance.
 
 To comply with institutional visual IP boundaries, completed deliverables across all three rotation phases are summarized below in a structured text-based panel:
 
