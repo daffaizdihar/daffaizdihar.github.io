@@ -1,0 +1,70 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORY_LABELS } from '../data/profile';
+import EvidenceBadge from './EvidenceBadge.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const slug = data.slug ?? entry.id;
+const categoryLabel = CATEGORY_LABELS[data.category];
+const visibleTags = data.tags.slice(0, 4);
+---
+
+<article
+  data-category={data.category}
+  class="group flex h-full flex-col justify-between rounded-lg border border-border bg-surface p-6 transition-colors hover:border-slate-400"
+>
+  <div>
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <span class="font-mono text-[11px] uppercase tracking-wider text-accent font-medium">
+        {categoryLabel}
+      </span>
+      <span class="font-mono text-[11px] text-ink-muted">{data.period}</span>
+    </div>
+
+    <h3 class="text-lg font-semibold leading-snug tracking-tight text-ink group-hover:text-accent transition-colors">
+      <a href={`/work/${slug}/`} class="focus:outline-none focus-visible:underline">
+        {data.title}
+      </a>
+    </h3>
+
+    <p class="mt-1.5 text-sm font-medium text-ink-muted">
+      {data.role} · {data.organization}
+    </p>
+
+    <p class="mt-3 text-sm leading-relaxed text-ink-muted line-clamp-3">
+      {data.summary}
+    </p>
+
+    <div class="mt-4 flex flex-wrap items-center gap-1.5">
+      <EvidenceBadge variant={data.contextType} size="sm" />
+      <EvidenceBadge variant={data.contributionScope} size="sm" />
+      <EvidenceBadge variant={data.evidenceStatus} size="sm" />
+    </div>
+  </div>
+
+  <div class="mt-5 border-t border-border/80 pt-4">
+    {
+      visibleTags.length > 0 && (
+        <ul class="mb-3 flex flex-wrap gap-1.5" aria-label="Tags">
+          {visibleTags.map((tag) => (
+            <li class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] text-ink-muted">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <a
+      href={`/work/${slug}/`}
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+    >
+      Read case study
+      <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+    </a>
+  </div>
+</article>

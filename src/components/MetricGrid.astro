@@ -1,0 +1,54 @@
+---
+import EvidenceBadge from './EvidenceBadge.astro';
+
+export interface MetricItem {
+  label: string;
+  value: string;
+  status: 'actual' | 'projected' | 'estimated' | 'case-provided' | 'simulated';
+  note?: string;
+}
+
+interface Props {
+  metrics: MetricItem[];
+  heading?: string;
+}
+
+const { metrics, heading = 'Key Metrics & Deliverables' } = Astro.props;
+---
+
+{
+  metrics.length > 0 && (
+    <section aria-label={heading} class="my-10">
+      <div class="mb-4 flex items-center justify-between gap-4 border-b border-border pb-2">
+        <h2 class="text-sm font-mono uppercase tracking-wider text-ink-muted font-medium">
+          {heading}
+        </h2>
+        <span class="font-mono text-[11px] text-ink-muted">
+          {metrics.length} {metrics.length === 1 ? 'item' : 'items'}
+        </span>
+      </div>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {metrics.map((metric) => (
+          <div class="flex flex-col justify-between rounded-lg border border-border bg-surface p-5">
+            <div>
+              <div class="mb-3 flex items-start justify-between gap-2">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-ink-muted leading-snug">
+                  {metric.label}
+                </p>
+                <EvidenceBadge variant={metric.status} size="sm" />
+              </div>
+              <p class="font-display text-2xl font-semibold tracking-tight text-ink">
+                {metric.value}
+              </p>
+            </div>
+            {metric.note && (
+              <p class="mt-3 border-t border-border/70 pt-2.5 text-xs leading-relaxed text-ink-muted">
+                {metric.note}
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout
+  title="About"
+  description={`Academic background, positioning, and evidence standards for ${profile.name}.`}
+>
+  <article class="mx-auto max-w-4xl px-6 py-12 sm:py-16">
+    <header class="border-b border-border pb-8">
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">About</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        {profile.name}
+      </h1>
+      <p class="mt-2 font-display text-lg font-semibold text-accent">{profile.tagline}</p>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {profile.heroSummary}
+      </p>
+    </header>
+
+    <section class="mt-10 rounded-lg border border-border bg-surface p-6">
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">Education</p>
+      <h2 class="mt-2 text-xl font-semibold text-ink">{profile.education.institution}</h2>
+      <p class="mt-1 text-sm font-medium text-ink-muted">{profile.education.program}</p>
+      <p class="text-sm text-ink-muted">{profile.education.faculty}</p>
+      <p class="mt-3 font-mono text-xs text-ink-muted">{profile.education.period}</p>
+      <p class="mt-2 text-sm text-ink">{profile.education.gpaNote}</p>
+      <ul class="mt-4 flex flex-wrap gap-2" aria-label="Academic focus areas">
+        {profile.education.focusAreas.map((area) => (
+          <li class="rounded border border-border bg-ground px-2.5 py-1 font-mono text-xs text-ink-muted">
+            {area}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="mt-10 grid grid-cols-1 gap-6">
+      <section class="rounded-lg border border-dashed border-slate-300 bg-surface p-6">
+        <h2 class="text-lg font-semibold text-ink">Background &amp; Interdisciplinary Focus</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+          Sprint 2 placeholder — narrative biography and role-aligned positioning derived strictly
+          from the authoritative Master Record will be populated here.
+        </p>
+      </section>
+
+      <section class="rounded-lg border border-dashed border-slate-300 bg-surface p-6">
+        <h2 class="text-lg font-semibold text-ink">Experience &amp; Leadership Timeline</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+          Sprint 2 placeholder — verified internship, competition, and organizational timeline
+          separating individual responsibilities from team deliverables will be added here.
+        </p>
+      </section>
+
+      <section class="rounded-lg border border-border bg-surface p-6">
+        <h2 class="text-lg font-semibold text-ink">Evidence &amp; Attribution Standards</h2>
+        <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-ink-muted">
+          <li>
+            <strong class="font-semibold text-ink">Individual vs. Team Attribution:</strong>
+            Personal ownership and deliverables are stated separately from broader team outputs.
+          </li>
+          <li>
+            <strong class="font-semibold text-ink">Actual vs. Modeled Metrics:</strong>
+            Measured results are explicitly distinguished from projected, estimated, simulated, or
+            case-provided figures.
+          </li>
+          <li>
+            <strong class="font-semibold text-ink">Implemented vs. Conceptual Work:</strong>
+            Working systems and prototypes are clearly separated from conceptual proposals, design
+            exercises, and coursework.
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center gap-4 border-t border-border pt-6">
+      <a
+        href="/work/"
+        class="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
+      >
+        Explore Work
+        <span aria-hidden="true">→</span>
+      </a>
+      <a
+        href="/#contact"
+        class="text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+      >
+        Contact details →
+      </a>
+    </div>
+  </article>
+</BaseLayout>

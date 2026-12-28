@@ -1,0 +1,91 @@
+---
+export type BadgeVariant =
+  | 'actual'
+  | 'projected'
+  | 'simulated'
+  | 'estimated'
+  | 'case-provided'
+  | 'mixed'
+  | 'case-exercise'
+  | 'internship'
+  | 'competition'
+  | 'academic'
+  | 'individual'
+  | 'collaborative'
+  | 'pm-led';
+
+interface Props {
+  variant: BadgeVariant;
+  size?: 'sm' | 'md';
+}
+
+const { variant, size = 'md' } = Astro.props;
+
+const BADGE_CONFIG: Record<BadgeVariant, { label: string; classes: string }> = {
+  actual: {
+    label: 'Actual',
+    classes: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+  },
+  projected: {
+    label: 'Projected',
+    classes: 'bg-amber-50 text-amber-800 border-amber-200',
+  },
+  simulated: {
+    label: 'Simulated',
+    classes: 'bg-slate-100 text-slate-700 border-slate-300',
+  },
+  estimated: {
+    label: 'Estimated',
+    classes: 'bg-orange-50 text-orange-800 border-orange-200',
+  },
+  'case-provided': {
+    label: 'Case-Provided',
+    classes: 'bg-sky-50 text-sky-800 border-sky-200',
+  },
+  mixed: {
+    label: 'Mixed Evidence',
+    classes: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+  },
+  'case-exercise': {
+    label: 'Case Exercise',
+    classes: 'bg-slate-50 text-slate-700 border-slate-200',
+  },
+  internship: {
+    label: 'Internship',
+    classes: 'bg-blue-50 text-accent border-blue-200',
+  },
+  competition: {
+    label: 'Competition',
+    classes: 'bg-slate-50 text-ink border-slate-300',
+  },
+  academic: {
+    label: 'Academic',
+    classes: 'bg-slate-50 text-slate-700 border-slate-200',
+  },
+  individual: {
+    label: 'Individual',
+    classes: 'bg-blue-50 text-accent border-blue-200',
+  },
+  collaborative: {
+    label: 'Collaborative',
+    classes: 'bg-slate-100 text-slate-700 border-slate-200',
+  },
+  'pm-led': {
+    label: 'PM-Led',
+    classes: 'bg-indigo-50 text-indigo-900 border-indigo-200',
+  },
+};
+
+const sizeClasses = size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-0.5 text-[11px]';
+const config = BADGE_CONFIG[variant];
+---
+
+<span
+  class:list={[
+    'inline-flex items-center rounded-full border font-mono font-medium uppercase tracking-wider whitespace-nowrap leading-tight',
+    sizeClasses,
+    config.classes,
+  ]}
+>
+  {config.label}
+</span>

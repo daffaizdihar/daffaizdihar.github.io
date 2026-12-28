@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ground: #fafafa;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-border: #e2e8f0;
+  --color-accent: #1e3a8a;
+  --color-accent-hover: #172554;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+  }
+
+  body {
+    @apply bg-ground text-ink font-sans antialiased selection:bg-accent/15 selection:text-accent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.editorial-prose {
+  @apply text-base leading-relaxed text-ink-muted space-y-5;
+}
+
+.editorial-prose h2 {
+  @apply mt-10 mb-3 text-2xl font-semibold tracking-tight text-ink border-b border-border pb-2;
+}
+
+.editorial-prose h3 {
+  @apply mt-7 mb-2 text-lg font-semibold tracking-tight text-ink;
+}
+
+.editorial-prose p {
+  @apply leading-7;
+}
+
+.editorial-prose strong {
+  @apply font-semibold text-ink;
+}
+
+.editorial-prose ul {
+  @apply list-disc pl-6 space-y-2;
+}
+
+.editorial-prose ol {
+  @apply list-decimal pl-6 space-y-2;
+}
+
+.editorial-prose li {
+  @apply leading-7;
+}
+
+.editorial-prose blockquote {
+  @apply border-l-4 border-accent bg-slate-50 px-5 py-3 text-sm text-ink rounded-r-md;
+}
+
+.editorial-prose code {
+  @apply font-mono text-[0.875em] bg-slate-100 text-ink px-1.5 py-0.5 rounded border border-border;
+}
+
+.editorial-prose pre {
+  @apply bg-slate-900 text-slate-100 p-4 rounded-lg overflow-x-auto text-sm font-mono;
+}
+
+.editorial-prose pre code {
+  @apply bg-transparent border-0 p-0 text-inherit;
+}
+
+.editorial-prose hr {
+  @apply my-8 border-border;
+}
+
+.editorial-prose a {
+  @apply text-accent underline underline-offset-4 hover:text-accent-hover;
+}
+
+.editorial-prose table {
+  @apply w-full border-collapse text-sm my-6;
+}
+
+.editorial-prose th {
+  @apply text-left font-mono text-xs uppercase tracking-wider text-ink-muted bg-slate-50 border border-border px-3 py-2;
+}
+
+.editorial-prose td {
+  @apply border border-border px-3 py-2 align-top text-ink-muted;
+}
