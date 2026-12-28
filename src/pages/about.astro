@@ -5,75 +5,215 @@ import { profile } from '../data/profile';
 
 <BaseLayout
   title="About"
-  description={`Academic background, positioning, and evidence standards for ${profile.name}.`}
+  description={`Academic background, experience timeline, honors, credentials, and evidence standards for ${profile.name}.`}
 >
   <article class="mx-auto max-w-4xl px-6 py-12 sm:py-16">
+    <!-- Header & Positioning Bio -->
     <header class="border-b border-border pb-8">
-      <p class="font-mono text-xs uppercase tracking-wider text-accent">About</p>
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">
+        About · {profile.location}
+      </p>
       <h1 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
         {profile.name}
       </h1>
       <p class="mt-2 font-display text-lg font-semibold text-accent">{profile.tagline}</p>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
-        {profile.heroSummary}
-      </p>
+      <div class="mt-5 max-w-3xl space-y-4 text-base leading-relaxed text-ink-muted">
+        {profile.aboutBio.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
     </header>
 
-    <section class="mt-10 rounded-lg border border-border bg-surface p-6">
-      <p class="font-mono text-xs uppercase tracking-wider text-accent">Education</p>
-      <h2 class="mt-2 text-xl font-semibold text-ink">{profile.education.institution}</h2>
-      <p class="mt-1 text-sm font-medium text-ink-muted">{profile.education.program}</p>
-      <p class="text-sm text-ink-muted">{profile.education.faculty}</p>
-      <p class="mt-3 font-mono text-xs text-ink-muted">{profile.education.period}</p>
-      <p class="mt-2 text-sm text-ink">{profile.education.gpaNote}</p>
-      <ul class="mt-4 flex flex-wrap gap-2" aria-label="Academic focus areas">
-        {profile.education.focusAreas.map((area) => (
-          <li class="rounded border border-border bg-ground px-2.5 py-1 font-mono text-xs text-ink-muted">
-            {area}
-          </li>
-        ))}
+    <!-- Education -->
+    <section id="education" class="mt-12 scroll-mt-24">
+      <div class="mb-5 border-b border-border pb-2">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">Education</p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink">Academic Foundation</h2>
+      </div>
+
+      <div class="space-y-4">
+        {
+          profile.educationHistory.map((edu) => (
+            <div class="rounded-lg border border-border bg-surface p-6">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-lg font-semibold text-ink">{edu.institution}</h3>
+                <span class="font-mono text-xs text-ink-muted">{edu.period}</span>
+              </div>
+              <p class="mt-1 text-sm font-medium text-ink-muted">{edu.program}</p>
+              {edu.faculty && <p class="text-sm text-ink-muted">{edu.faculty}</p>}
+              <p class="mt-2.5 text-sm text-ink">{edu.standingNote}</p>
+              <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Relevant coursework and focus">
+                {edu.highlights.map((item) => (
+                  <li class="rounded border border-border bg-ground px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Experience & Organizational Timeline -->
+    <section id="experience" class="mt-14 scroll-mt-24">
+      <div class="mb-5 border-b border-border pb-2">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">Timeline</p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink">
+          Experience, Programs &amp; Organizations
+        </h2>
+      </div>
+
+      <ol class="space-y-4">
+        {
+          profile.experienceTimeline.map((item) => (
+            <li class="rounded-lg border border-border bg-surface p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center rounded-full border border-border bg-ground px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-ink-muted">
+                  {item.type}
+                </span>
+                <span class="font-mono text-xs text-ink-muted">{item.period}</span>
+              </div>
+              <h3 class="mt-3 text-base font-semibold text-ink sm:text-lg">{item.role}</h3>
+              <p class="text-sm font-medium text-accent">{item.organization}</p>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{item.summary}</p>
+              {item.caseStudyHref && (
+                <a
+                  href={item.caseStudyHref}
+                  class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+                >
+                  Read case study →
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- Selected Competitions & Honors -->
+    <section id="honors" class="mt-14 scroll-mt-24">
+      <div class="mb-5 border-b border-border pb-2">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">Recognition</p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink">
+          Selected Competitions &amp; Honors
+        </h2>
+      </div>
+
+      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {
+          profile.honors.map((honor) => (
+            <li class="flex flex-col justify-between rounded-lg border border-border bg-surface p-5">
+              <div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <p class="font-mono text-xs font-semibold text-accent">{honor.award}</p>
+                  <span class="font-mono text-[11px] text-ink-muted">{honor.year}</span>
+                </div>
+                <h3 class="mt-1.5 text-sm font-semibold text-ink">{honor.event}</h3>
+                <p class="mt-0.5 text-xs text-ink-muted">{honor.organizer}</p>
+              </div>
+              {honor.note && (
+                <p class="mt-3 border-t border-border/70 pt-2.5 text-xs leading-relaxed text-ink-muted">
+                  {honor.note}
+                </p>
+              )}
+            </li>
+          ))
+        }
       </ul>
     </section>
 
-    <div class="mt-10 grid grid-cols-1 gap-6">
-      <section class="rounded-lg border border-dashed border-slate-300 bg-surface p-6">
-        <h2 class="text-lg font-semibold text-ink">Background &amp; Interdisciplinary Focus</h2>
-        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-          Sprint 2 placeholder — narrative biography and role-aligned positioning derived strictly
-          from the authoritative Master Record will be populated here.
+    <!-- Certifications, Bootcamps & Coursework -->
+    <section id="credentials" class="mt-14 scroll-mt-24">
+      <div class="mb-5 border-b border-border pb-2">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">Credentials</p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink">
+          Certifications, Bootcamps &amp; Coursework
+        </h2>
+        <p class="mt-1.5 text-sm text-ink-muted">
+          Grouped by credential type to distinguish program assessments, active bootcamps,
+          vocational training, and course completions accurately.
         </p>
-      </section>
+      </div>
 
-      <section class="rounded-lg border border-dashed border-slate-300 bg-surface p-6">
-        <h2 class="text-lg font-semibold text-ink">Experience &amp; Leadership Timeline</h2>
-        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-          Sprint 2 placeholder — verified internship, competition, and organizational timeline
-          separating individual responsibilities from team deliverables will be added here.
-        </p>
-      </section>
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        {
+          profile.credentialGroups.map((group) => (
+            <div class="rounded-lg border border-border bg-surface p-6">
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+                {group.category}
+              </h3>
+              <ul class="mt-4 space-y-3.5">
+                {group.items.map((cred) => (
+                  <li class="border-l-2 border-border pl-3">
+                    <p class="text-sm font-medium text-ink">{cred.title}</p>
+                    <p class="text-xs text-ink-muted">
+                      {cred.issuer} · <span class="font-mono">{cred.period}</span>
+                    </p>
+                    {cred.status && (
+                      <p class="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-accent">
+                        {cred.status}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
 
-      <section class="rounded-lg border border-border bg-surface p-6">
-        <h2 class="text-lg font-semibold text-ink">Evidence &amp; Attribution Standards</h2>
-        <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-ink-muted">
-          <li>
-            <strong class="font-semibold text-ink">Individual vs. Team Attribution:</strong>
-            Personal ownership and deliverables are stated separately from broader team outputs.
-          </li>
-          <li>
-            <strong class="font-semibold text-ink">Actual vs. Modeled Metrics:</strong>
-            Measured results are explicitly distinguished from projected, estimated, simulated, or
-            case-provided figures.
-          </li>
-          <li>
-            <strong class="font-semibold text-ink">Implemented vs. Conceptual Work:</strong>
-            Working systems and prototypes are clearly separated from conceptual proposals, design
-            exercises, and coursework.
-          </li>
-        </ul>
-      </section>
-    </div>
+      <!-- Languages -->
+      <div class="mt-5 rounded-lg border border-border bg-surface p-6">
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-ink">Languages</h3>
+        <dl class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {
+            profile.languages.map((lang) => (
+              <div>
+                <dt class="text-sm font-semibold text-ink">{lang.language}</dt>
+                <dd class="text-xs leading-relaxed text-ink-muted">{lang.proficiency}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
 
-    <div class="mt-10 flex flex-wrap items-center gap-4 border-t border-border pt-6">
+    <!-- Evidence & Attribution Standard -->
+    <section
+      id="evidence-standard"
+      class="mt-14 scroll-mt-24 rounded-r-lg border border-slate-300 border-l-4 border-l-accent bg-slate-50 p-6 sm:p-8"
+    >
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+        Transparency Policy
+      </p>
+      <h2 class="mt-1.5 text-xl font-bold tracking-tight text-ink">
+        Evidence &amp; Attribution Standard
+      </h2>
+      <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-muted">
+        <li>
+          <strong class="font-semibold text-ink">Individual vs. Team Attribution:</strong>
+          Leadership titles are never conflated with solo technical authorship. Every case study
+          separates personal deliverables from collaborative team work.
+        </li>
+        <li>
+          <strong class="font-semibold text-ink">Actual vs. Modeled or Case-Provided Metrics:</strong>
+          Verified outcomes are explicitly tagged as <span class="font-mono text-xs text-ink">Actual</span>, while competition projections, financial models, and case-prompt baselines carry <span class="font-mono text-xs text-ink">Projected</span> or <span class="font-mono text-xs text-ink">Case-Provided</span> tags.
+        </li>
+        <li>
+          <strong class="font-semibold text-ink">Implemented Systems vs. Conceptual Proposals:</strong>
+          Runnable academic applications are distinguished from conceptual competition proposals and
+          structured bootcamp case exercises.
+        </li>
+        <li>
+          <strong class="font-semibold text-ink">Institutional IP &amp; Privacy Boundaries:</strong>
+          Internal institutional visuals (such as BPS statistical artwork and spatial maps) are
+          withheld without formal release clearance and documented via sanitized text-based
+          deliverables panels.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Bottom CTA -->
+    <div class="mt-12 flex flex-wrap items-center gap-4 border-t border-border pt-6">
       <a
         href="/work/"
         class="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors"

@@ -8,6 +8,7 @@ const allWork = await getCollection('work');
 const featuredWork = allWork
   .filter((entry) => entry.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
+const leadSpansFullRow = featuredWork.length % 2 === 1 && featuredWork.length > 1;
 ---
 
 <BaseLayout>
@@ -62,7 +63,13 @@ const featuredWork = allWork
     </div>
 
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-      {featuredWork.map((entry) => <ProjectCard entry={entry} />)}
+      {
+        featuredWork.map((entry, idx) => (
+          <div class={leadSpansFullRow && idx === 0 ? 'md:col-span-2' : undefined}>
+            <ProjectCard entry={entry} />
+          </div>
+        ))
+      }
     </div>
   </section>
 
@@ -77,44 +84,70 @@ const featuredWork = allWork
       </div>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div class="rounded-lg border border-border bg-ground p-6">
-          <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Education</p>
-          <h3 class="mt-2 text-lg font-semibold text-ink">{profile.education.institution}</h3>
-          <p class="mt-1 text-sm font-medium text-ink-muted">{profile.education.program}</p>
-          <p class="mt-0.5 text-sm text-ink-muted">{profile.education.faculty}</p>
-          <p class="mt-3 font-mono text-xs text-ink-muted">{profile.education.period}</p>
-          <p class="mt-2 text-sm text-ink">{profile.education.gpaNote}</p>
-          <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Academic focus areas">
-            {profile.education.focusAreas.map((area) => (
-              <li class="rounded border border-border bg-surface px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
-                {area}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="flex flex-col justify-between rounded-lg border border-dashed border-slate-300 bg-ground p-6">
+        <div class="flex flex-col justify-between rounded-lg border border-border bg-ground p-6">
           <div>
-            <p class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Experience</p>
-            <h3 class="mt-2 text-lg font-semibold text-ink">Experience Timeline Placeholder</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-              Sprint 2 — Experience &amp; organizational timeline will be ingested from Master
-              Record, strictly distinguishing individual contributions, collaborative projects, and
-              conceptual case work.
-            </p>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Education</p>
+            <h3 class="mt-2 text-lg font-semibold text-ink">{profile.education.institution}</h3>
+            <p class="mt-1 text-sm font-medium text-ink-muted">{profile.education.program}</p>
+            <p class="mt-0.5 text-sm text-ink-muted">{profile.education.faculty}</p>
+            <p class="mt-3 font-mono text-xs text-ink-muted">{profile.education.period}</p>
+            <p class="mt-2 text-sm text-ink">{profile.education.gpaNote}</p>
+            <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Academic focus areas">
+              {profile.education.focusAreas.map((area) => (
+                <li class="rounded border border-border bg-surface px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
+                  {area}
+                </li>
+              ))}
+            </ul>
           </div>
           <a
-            href="/about/"
+            href="/about/#education"
             class="mt-6 inline-flex items-center text-sm font-medium text-accent hover:text-accent-hover transition-colors"
           >
-            See About skeleton →
+            Coursework &amp; academic record →
+          </a>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-lg border border-border bg-ground p-6">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-accent">
+              Experience &amp; Milestones
+            </p>
+            <ul class="mt-4 space-y-4">
+              {
+                profile.homeExperienceHighlights.map((item) => (
+                  <li class="border-l-2 border-border pl-3.5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 class="text-sm font-semibold text-ink">
+                        {item.href ? (
+                          <a href={item.href} class="hover:text-accent transition-colors">
+                            {item.role}
+                          </a>
+                        ) : (
+                          item.role
+                        )}
+                      </h3>
+                      <span class="font-mono text-[11px] text-ink-muted">{item.period}</span>
+                    </div>
+                    <p class="text-xs font-medium text-ink-muted">{item.organization}</p>
+                    <p class="mt-1 text-xs leading-relaxed text-ink-muted">{item.detail}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <a
+            href="/about/#experience"
+            class="mt-6 inline-flex items-center text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+          >
+            Full background &amp; timeline →
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Curated Toolkit (18 functional hard skills, no percentages) -->
+  <!-- Curated Toolkit -->
   <section class="mx-auto max-w-5xl px-6 py-16">
     <div class="mb-8 border-b border-border pb-4">
       <p class="font-mono text-xs uppercase tracking-wider text-accent">Capabilities</p>
@@ -122,8 +155,7 @@ const featuredWork = allWork
         Curated Toolkit
       </h2>
       <p class="mt-2 max-w-2xl text-sm text-ink-muted">
-        18 functional hard skills curated from verified records and grouped by discipline — without
-        arbitrary proficiency bars or self-rated percentages.
+        Core analytical, business, delivery, and engineering capabilities grouped by discipline.
       </p>
     </div>
 
